@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: nusrat-portfolio
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_NAME
+        value: Nusrat Jahan Ankhi
+      - key: APP_URL
+        sync: false
