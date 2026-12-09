@@ -11,5 +11,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-export SERVER_NAME=":${PORT:-10000}"
-exec frankenphp run --config /etc/frankenphp/Caddyfile --adapter caddyfile
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}" --no-reload

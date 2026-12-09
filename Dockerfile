@@ -14,8 +14,8 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --optimize-autoloader --ignore-platform-reqs
 
-# ---- runtime: FrankenPHP (Caddy + PHP) ----
-FROM dunglas/frankenphp:php8.4
+# ---- runtime: plain PHP CLI image (Laravel built-in server) ----
+FROM php:8.4-cli
 WORKDIR /app
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
@@ -27,6 +27,6 @@ RUN chmod +x /usr/local/bin/start.sh \
 
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr \
     SESSION_DRIVER=file CACHE_STORE=file QUEUE_CONNECTION=sync \
-    CADDY_GLOBAL_OPTIONS="auto_https off" PORT=10000
+    PHP_CLI_SERVER_WORKERS=4 PORT=10000
 EXPOSE 10000
 CMD ["/usr/local/bin/start.sh"]
