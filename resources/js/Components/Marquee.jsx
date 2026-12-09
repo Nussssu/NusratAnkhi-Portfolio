@@ -1,6 +1,5 @@
-export default function Marquee({ skills }) {
-    const items = [...new Set((skills ?? []).flatMap((g) => g.items))];
-    if (!items.length) return null;
+export default function Marquee({ items }) {
+    if (!items?.length) return null;
     const row = (
         <ul className="flex shrink-0 items-center gap-10 pr-10">
             {items.map((s) => (
@@ -11,7 +10,7 @@ export default function Marquee({ skills }) {
         </ul>
     );
     return (
-        <div className="marquee overflow-hidden border-y border-line py-6" aria-label="Skills">
+        <div className="marquee overflow-hidden border-y border-line py-6" aria-label="Technologies">
             <div className="marquee-track flex w-max">{row}<div aria-hidden="true">{row}</div></div>
         </div>
     );

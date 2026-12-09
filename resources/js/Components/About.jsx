@@ -1,6 +1,6 @@
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
-import CountUp from './CountUp';
+import RollingNumber from './RollingNumber';
 
 export default function About({ about, stats }) {
     if (!about?.length) return null;
@@ -17,7 +17,7 @@ export default function About({ about, stats }) {
                 <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
                     {stats?.map((s, i) => (
                         <Reveal key={s.label} delay={0.08 * i} className="bg-paper p-6">
-                            <dd className="font-display text-5xl text-accent md:text-6xl"><CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} /></dd>
+                            <dd className="font-display text-5xl text-accent md:text-6xl"><RollingNumber value={s.value} decimals={s.decimals} suffix={s.suffix} /></dd>
                             <dt className="mt-2 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{s.label}</dt>
                         </Reveal>
                     ))}

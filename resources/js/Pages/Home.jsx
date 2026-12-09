@@ -15,7 +15,7 @@ export default function Home({ content }) {
         <Site name={content.name} email={content.email}>
             <Head title={`${content.name} | ${content.role}`} />
             <Hero content={content} />
-            <Marquee skills={content.skills} />
+            <Marquee items={content.marquee} />
             <About about={content.about} stats={content.stats} />
             <Experience items={content.experience} />
             <Skills items={content.skills} />

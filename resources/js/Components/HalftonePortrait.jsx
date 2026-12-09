@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useMotionPref } from '../lib/motion';
 
 const SIZE = 560;
-const CELL = 5;
+const CELL = 4;
 // Square region of the photo to use: [x, y, size] as fractions of the image width/height.
 const CROP = [0.27, 0.17, 0.56];
 

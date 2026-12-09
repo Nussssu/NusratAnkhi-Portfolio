@@ -94,7 +94,7 @@ export default function Hero({ content }) {
                 </div>
 
                 {content.photo ? (
-                    <div className="pointer-events-none absolute -right-16 top-28 -z-[5] h-[30rem] w-[30rem] opacity-25 sm:opacity-40 md:right-[2%] md:top-20 md:h-[46rem] md:w-[46rem] lg:opacity-100">
+                    <div className="pointer-events-none absolute -right-10 top-32 -z-[5] h-[24rem] w-[24rem] opacity-25 sm:opacity-40 md:right-[6%] md:top-28 md:h-[34rem] md:w-[34rem] lg:opacity-100">
                         <motion.div {...fade(0.3)} className="h-full w-full">
                             <HalftonePortrait src={content.photo} alt={`Portrait of ${content.name}`} />
                         </motion.div>

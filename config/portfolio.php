@@ -10,6 +10,8 @@ return [
     'company' => 'Sky Tech Solutions (Marketorr)',
     'location' => 'Dhaka, Bangladesh',
     'roles' => ['Full-Stack Developer', 'Laravel and Inertia builder', 'Machine learning researcher'],
+    // Moving text under the hero: only the technologies listed on the GitHub profile.
+    'marquee' => ['JavaScript', 'TypeScript', 'Vue.js', 'PHP', 'Python', 'Jupyter Notebook', 'HTML5', 'CSS3', 'Git', 'GitHub'],
     'about' => [
         'Computer Science and Engineering graduate from Daffodil International University (CGPA 3.76 / 4.00), working as a Full-Stack Developer at Sky Tech Solutions (Marketorr).',
         'I turn ideas into production-ready web products across the front end, back end, databases and deployment. Alongside, I research deep learning for medical imaging and genomics, with published work.',

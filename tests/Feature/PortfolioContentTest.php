@@ -104,4 +104,12 @@ class PortfolioContentTest extends TestCase
         $this->assertSame(3.76, (float) $byLabel['CGPA out of 4.00']);
         $this->assertSame(2, (int) $byLabel['Research papers']);
     }
+
+    public function test_marquee_shows_only_the_github_profile_tech(): void
+    {
+        $this->assertSame(
+            ['JavaScript', 'TypeScript', 'Vue.js', 'PHP', 'Python', 'Jupyter Notebook', 'HTML5', 'CSS3', 'Git', 'GitHub'],
+            config('portfolio.marquee'),
+        );
+    }
 }
