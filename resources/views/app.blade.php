@@ -19,10 +19,7 @@
             try {
                 var d = document.documentElement;
                 if (localStorage.getItem('theme') === 'light') { d.classList.remove('dark'); }
-                var m = localStorage.getItem('motion');
-                if (m === 'off' || (!m && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-                    d.classList.add('motion-off');
-                }
+                if (localStorage.getItem('motion') === 'off') { d.classList.add('motion-off'); }
             } catch (e) {}
         })();
     </script>

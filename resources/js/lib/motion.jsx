@@ -22,7 +22,7 @@ export function MotionProvider({ children }) {
 
     return (
         <Ctx.Provider value={{ on, toggle }}>
-            <MotionConfig reducedMotion={on ? 'user' : 'always'}>{children}</MotionConfig>
+            <MotionConfig reducedMotion={on ? 'never' : 'always'}>{children}</MotionConfig>
         </Ctx.Provider>
     );
 }
