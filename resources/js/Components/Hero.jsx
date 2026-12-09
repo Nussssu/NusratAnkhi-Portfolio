@@ -93,24 +93,15 @@ export default function Hero({ content }) {
                     </motion.div>
                 </div>
 
-                {content.photo && (
-                    <div className="pointer-events-none absolute -right-10 top-32 -z-[5] h-[24rem] w-[24rem] opacity-25 sm:opacity-40 md:right-[6%] md:top-28 md:h-[34rem] md:w-[34rem] lg:opacity-100">
-                        <motion.div {...fade(0.3)} className="h-full w-full">
-                            <HalftonePortrait src={content.photo} alt={`Portrait of ${content.name}`} />
-                        </motion.div>
-                    </div>
-                )}
-
                 {/* Monogram badge: ring text turns around the initials */}
-                <motion.div {...fade(0.6)} className={content.photo ? 'absolute hidden h-40 w-40 md:right-[calc(6%+29rem)] md:top-[33rem] md:block' : 'relative mx-auto h-72 w-72 md:h-[26rem] md:w-[26rem]'}>
+                <motion.div {...fade(0.6)} className="relative mx-auto h-72 w-72 md:h-[26rem] md:w-[26rem]">
                     <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-[spin_28s_linear_infinite] text-muted" aria-hidden="true">
                         <defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" /></defs>
                         <text fontSize="11" textLength="536" lengthAdjust="spacing" fill="currentColor" className="font-mono uppercase">
                             <textPath href="#circ" textLength="536" lengthAdjust="spacing">{`${content.role} • ${content.location} • `}</textPath>
                         </text>
                     </svg>
-                    <div aria-hidden="true" className={`absolute flex items-center justify-center rounded-full border border-line bg-card font-display text-accent ${content.photo ? 'inset-6 text-5xl' : 'inset-8 text-7xl md:text-8xl'}`}>{initials}</div>
-                </motion.div>
+                    <div className="absolute inset-12 md:inset-14"><HalftonePortrait src={content.photo} text={initials} alt={`${content.name} halftone portrait`} /></div>                </motion.div>
             </div>
 
             <motion.a href="#about" {...fade(1.3)} className="mx-auto mt-16 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-muted hover:text-ink">

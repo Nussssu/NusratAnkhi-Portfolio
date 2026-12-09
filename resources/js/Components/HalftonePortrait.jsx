@@ -4,12 +4,12 @@ import { useMotionPref } from '../lib/motion';
 const SIZE = 560;
 const CELL = 4;
 // Square region of the photo to use: [x, y, size] as fractions of the image width/height.
-const CROP = [0.27, 0.17, 0.56];
+const CROP = [0.21, 0.14, 0.62];
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hex = (v) => { const h = v.trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
 
-export default function HalftonePortrait({ src, alt }) {
+export default function HalftonePortrait({ src, text, alt }) {
     const ref = useRef(null);
     const { on } = useMotionPref();
 
@@ -39,7 +39,7 @@ export default function HalftonePortrait({ src, alt }) {
             ctx.clearRect(0, 0, SIZE, SIZE);
             for (const c of cells) {
                 const local = Math.min(1, Math.max(0, p * 1.7 - c.d * 0.7));
-                const tone = isDark ? c.v : 1 - c.v;
+                const tone = src ? (isDark ? c.v : 1 - c.v) : 1;
                 const r = CELL * 0.54 * (0.05 + 0.95 * tone) * c.m * (1 - Math.pow(1 - local, 3));
                 if (r < 0.15) continue;
                 const k = c.warm;
@@ -54,9 +54,17 @@ export default function HalftonePortrait({ src, alt }) {
             const off = document.createElement('canvas');
             off.width = cols; off.height = cols;
             const octx = off.getContext('2d', { willReadFrequently: true });
-            const [fx, fy, fs] = CROP;
-            const s = Math.min(img.width, img.height) * fs;
-            octx.drawImage(img, img.width * fx, img.height * fy, s, s, 0, 0, cols, cols);
+            if (src) {
+                const [fx, fy, fs] = CROP;
+                const s = Math.min(img.width, img.height) * fs;
+                octx.drawImage(img, img.width * fx, img.height * fy, s, s, 0, 0, cols, cols);
+            } else {
+                octx.fillStyle = '#fff';
+                octx.font = `italic ${Math.round(cols * 0.78)}px "Instrument Serif", serif`;
+                octx.textAlign = 'center';
+                octx.textBaseline = 'middle';
+                octx.fillText(text, cols / 2, cols * 0.52);
+            }
             const px = octx.getImageData(0, 0, cols, cols).data;
             cells = [];
             for (let j = 0; j < cols; j++) {
@@ -90,14 +98,18 @@ export default function HalftonePortrait({ src, alt }) {
             }
         };
 
-        img.onload = build;
-        img.src = src;
+        if (src) {
+            img.onload = build;
+            img.src = src;
+        } else {
+            (document.fonts?.load('italic 100px "Instrument Serif"') ?? Promise.resolve()).catch(() => {}).then(() => { if (!dead) build(); });
+        }
 
         const mo = new MutationObserver(() => { if (progress === 1) draw(1); });
         mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
         return () => { dead = true; cancelAnimationFrame(raf); mo.disconnect(); };
-    }, [src, on]);
+    }, [src, text, on]);
 
     return <canvas ref={ref} role="img" aria-label={alt} className="h-full w-full" />;
 }
