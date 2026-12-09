@@ -1,6 +1,8 @@
 import { Head } from '@inertiajs/react';
 import Site from '../Layouts/Site';
 import Hero from '../Components/Hero';
+import Marquee from '../Components/Marquee';
+import About from '../Components/About';
 import Experience from '../Components/Experience';
 import Skills from '../Components/Skills';
 import Projects from '../Components/Projects';
@@ -10,9 +12,11 @@ import Contact from '../Components/Contact';
 
 export default function Home({ content }) {
     return (
-        <Site name={content.name}>
+        <Site name={content.name} email={content.email}>
             <Head title={`${content.name} | ${content.role}`} />
             <Hero content={content} />
+            <Marquee skills={content.skills} />
+            <About about={content.about} stats={content.stats} />
             <Experience items={content.experience} />
             <Skills items={content.skills} />
             <Projects items={content.projects} />

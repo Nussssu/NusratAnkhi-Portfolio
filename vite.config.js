@@ -10,14 +10,9 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.jsx'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    optimizedFallbacks: false,
-                    weights: [400, 500, 600],
-                }),
-                bunny('Fraunces', {
-                    optimizedFallbacks: false,
-                    weights: [600],
-                }),
+                bunny('Instrument Serif', { optimizedFallbacks: false, weights: [400], styles: ['normal', 'italic'] }),
+                bunny('DM Sans', { optimizedFallbacks: false, weights: [400, 500, 700] }),
+                bunny('JetBrains Mono', { optimizedFallbacks: false, weights: [400, 500] }),
             ],
         }),
         react(),

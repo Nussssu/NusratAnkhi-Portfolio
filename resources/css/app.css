@@ -3,25 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --paper: #faf7f2;
-    --ink: #1b1a17;
-    --muted: #6b665d;
-    --line: #e4ddd0;
-    --card: #ffffff;
-    --accent: #0f766e;
+    color-scheme: light;
+    --paper: #f6f3ee;
+    --ink: #14120f;
+    --muted: #6c675e;
+    --line: rgba(20, 18, 15, 0.12);
+    --card: rgba(255, 255, 255, 0.65);
+    --accent: #d9480f;
+    --glow: rgba(217, 72, 15, 0.14);
 }
 :root.dark {
-    --paper: #12110f;
-    --ink: #f1ede6;
-    --muted: #a39d92;
-    --line: #2a2723;
-    --card: #1a1815;
-    --accent: #5eead4;
+    color-scheme: dark;
+    --paper: #050505;
+    --ink: #f1eee8;
+    --muted: #8f8b84;
+    --line: rgba(241, 238, 232, 0.12);
+    --card: rgba(255, 255, 255, 0.035);
+    --accent: #ff7a45;
+    --glow: rgba(255, 122, 69, 0.16);
 }
 
 @theme inline {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --color-paper: var(--paper);
     --color-ink: var(--ink);
     --color-muted: var(--muted);
@@ -30,12 +35,39 @@
     --color-accent: var(--accent);
 }
 
-:root { color-scheme: light; }
-:root.dark { color-scheme: dark; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+::selection { background: var(--accent); color: var(--paper); }
 
+/* subtle film grain + dot grid, fixed behind everything */
+.bg-dots {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Motion off (user toggle or OS reduced-motion) */
+.motion-off *, .motion-off *::before, .motion-off *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .marquee-track, .caret { animation: none !important; }
 }

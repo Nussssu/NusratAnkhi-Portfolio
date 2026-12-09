@@ -78,7 +78,7 @@ class PortfolioContentTest extends TestCase
         $c = config('portfolio');
         $skills = array_merge(...array_column($c['skills'], 'items'));
         $this->assertNotContains('React', $skills);
-        $this->assertArrayNotHasKey('location', $c);
+        $this->assertSame('Dhaka, Bangladesh', $c['location']);
 
         $html = $this->get('/')->getContent();
         $this->assertStringNotContainsString('React', $html);
@@ -88,6 +88,20 @@ class PortfolioContentTest extends TestCase
     public function test_fonts_are_loaded_by_the_root_view(): void
     {
         $html = $this->get('/')->getContent();
-        $this->assertMatchesRegularExpression('/fraunces-600-normal-[\w-]+\.woff2/', $html);
+        $this->assertMatchesRegularExpression('/instrument-serif-400-normal-[\w-]+\.woff2/', $html);
+    }
+
+    public function test_redesign_content_blocks_exist_and_are_sourced(): void
+    {
+        $c = config('portfolio');
+        $this->assertNotEmpty($c['about']);
+        $this->assertContains('Full-Stack Developer', $c['roles']);
+        foreach ($c['stats'] as $s) {
+            $this->assertIsNumeric($s['value']);
+            $this->assertNotEmpty($s['label']);
+        }
+        $byLabel = array_column($c['stats'], 'value', 'label');
+        $this->assertSame(3.76, (float) $byLabel['CGPA out of 4.00']);
+        $this->assertSame(2, (int) $byLabel['Research papers']);
     }
 }

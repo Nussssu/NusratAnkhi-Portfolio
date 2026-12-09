@@ -8,6 +8,18 @@ return [
     'name' => 'Nusrat Jahan Ankhi',
     'role' => 'Full-Stack Developer',
     'company' => 'Sky Tech Solutions (Marketorr)',
+    'location' => 'Dhaka, Bangladesh',
+    'roles' => ['Full-Stack Developer', 'Laravel and Inertia builder', 'Machine learning researcher'],
+    'about' => [
+        'Computer Science and Engineering graduate from Daffodil International University (CGPA 3.76 / 4.00), working as a Full-Stack Developer at Sky Tech Solutions (Marketorr).',
+        'I turn ideas into production-ready web products across the front end, back end, databases and deployment. Alongside, I research deep learning for medical imaging and genomics, with published work.',
+    ],
+    'stats' => [
+        ['value' => 3.76, 'decimals' => 2, 'suffix' => '', 'label' => 'CGPA out of 4.00'],
+        ['value' => 2, 'decimals' => 0, 'suffix' => '', 'label' => 'Research papers'],
+        ['value' => 30, 'decimals' => 0, 'suffix' => '+', 'label' => 'Test cases written'],
+        ['value' => 17, 'decimals' => 0, 'suffix' => '', 'label' => 'Major issues found in QA'],
+    ],
     'tagline' => 'I build production-ready web products across the front end, back end, databases and deployment, and I bring a machine learning background to data-driven systems.',
     'email' => 'nusratj.ankhi@gmail.com',
     'photo' => null, // e.g. '/images/nusrat.jpg' once a photo is added to public/images

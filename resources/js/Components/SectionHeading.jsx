@@ -1,8 +1,14 @@
-export default function SectionHeading({ n, title }) {
+import Reveal from './Reveal';
+
+export default function SectionHeading({ n, label, title, em }) {
     return (
-        <div className="mb-10 flex items-baseline gap-4 border-b border-line pb-4">
-            <span className="text-sm tabular-nums text-accent">{String(n).padStart(2, '0')}</span>
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-        </div>
+        <Reveal className="mb-12 md:mb-16">
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                {String(n).padStart(2, '0')} / {label}
+            </p>
+            <h2 className="font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
+                {title} {em && <em className="text-accent">{em}</em>}
+            </h2>
+        </Reveal>
     );
 }
