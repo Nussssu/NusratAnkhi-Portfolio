@@ -22,7 +22,7 @@ return [
     ],
     'tagline' => 'I build production-ready web products across the front end, back end, databases and deployment, and I bring a machine learning background to data-driven systems.',
     'email' => 'nusratj.ankhi@gmail.com',
-    'photo' => '/images/nusrat.jpg',
+    'photo' => '/images/nusrat-cutout.png',
 
     'socials' => [
         ['label' => 'GitHub', 'url' => 'https://github.com/Nussssu'],
