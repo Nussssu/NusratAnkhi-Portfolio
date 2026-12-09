@@ -101,7 +101,7 @@ export default function Hero({ content }) {
                     </svg>
                     <div className="absolute inset-8 overflow-hidden rounded-full border border-line bg-card">
                         {content.photo
-                            ? <img src={content.photo} alt={`Portrait of ${content.name}`} className="h-full w-full object-cover" />
+                            ? <img src={content.photo} alt={`Portrait of ${content.name}`} className="h-full w-full object-cover origin-[48%_26%] scale-[1.7] grayscale contrast-110" />
                             : <div className="flex h-full w-full items-center justify-center font-display text-7xl text-accent md:text-8xl" aria-hidden="true">{initials}</div>}
                     </div>
                 </motion.div>
